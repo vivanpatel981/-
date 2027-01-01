@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["google", "email"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "provider", "createdAt", "updatedAt"]
+    },
+    "SharedFont": {
+      "title": "SharedFont",
+      "description": "Global deduplicated community Unicode font style.",
+      "type": "object",
+      "properties": {
+        "contentHash": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Popular", "Aesthetic", "Cute", "Gaming", "Glitch", "Community / AI-Generated"]
+        },
+        "prefix": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "suffix": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "separator": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "combiner": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "baseStyleId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "previewText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tags": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["ai", "community"]
+        },
+        "usageCount": {
+          "type": "number"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "contentHash",
+        "name",
+        "category",
+        "prefix",
+        "suffix",
+        "separator",
+        "combiner",
+        "baseStyleId",
+        "previewText",
+        "tags",
+        "isPublic",
+        "source",
+        "usageCount",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedSymbol": {
+      "title": "SharedSymbol",
+      "description": "Global deduplicated community symbol or kaomoji combo.",
+      "type": "object",
+      "properties": {
+        "contentHash": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Community / AI-Generated"]
+        },
+        "keywords": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["ai", "community"]
+        },
+        "usageCount": {
+          "type": "number"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "contentHash",
+        "label",
+        "value",
+        "category",
+        "keywords",
+        "isPublic",
+        "source",
+        "usageCount",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SharedBackground": {
+      "title": "SharedBackground",
+      "description": "Global deduplicated AI-generated geometric canvas background recipe.",
+      "type": "object",
+      "properties": {
+        "contentHash": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "prompt": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "baseColor": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accentColor": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "suggestedTextColor": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "patternType": {
+          "type": "string",
+          "enum": ["grid", "circles", "blocks", "waves", "diagonal", "minimal", "arch", "dots"]
+        },
+        "layers": {
+          "type": "array"
+        },
+        "tags": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["ai", "community"]
+        },
+        "usageCount": {
+          "type": "number"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "contentHash",
+        "title",
+        "prompt",
+        "baseColor",
+        "accentColor",
+        "suggestedTextColor",
+        "patternType",
+        "layers",
+        "tags",
+        "isPublic",
+        "source",
+        "usageCount",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Signed-in user history entry for AI prompts, fonts, symbols, emojis, and image exports.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["ai", "font", "symbol", "emoji", "image"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "meta": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "type", "title", "content", "meta", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile doc accessible only to the owning user."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Private timeline of creations accessible only to the owning user."
+    },
+    "/shared_fonts/{fontId}": {
+      "schema": { "$ref": "#/entities/SharedFont" },
+      "description": "Global community library of deduplicated Unicode font styles."
+    },
+    "/shared_symbols/{symbolId}": {
+      "schema": { "$ref": "#/entities/SharedSymbol" },
+      "description": "Global community library of deduplicated Unicode symbols and combos."
+    },
+    "/shared_backgrounds/{backgroundId}": {
+      "schema": { "$ref": "#/entities/SharedBackground" },
+      "description": "Global community library of deduplicated AI canvas background recipes."
+    }
+  }
+}

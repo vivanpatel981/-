@@ -1,0 +1,6 @@
+{
+  "name": "Designer",
+  "description": "Fast, mobile-first creative typography, Unicode font, symbol, emoji, and canvas image studio powered by Scout.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
