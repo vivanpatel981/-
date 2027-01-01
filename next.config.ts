@@ -23,7 +23,7 @@ export default function nextConfig(phase: string): NextConfig {
         },
       ],
     },
-    output: 'standalone',
+    output: 'export',
     transpilePackages: ['motion'],
     webpack: (config, {dev}) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
