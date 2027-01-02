@@ -33,6 +33,7 @@ import {
   type KitItemKind,
 } from '@/lib/kits-store';
 import { useApp } from './AppContext';
+import { GlyphTextPreview } from './GlyphTextPreview';
 
 export type KitsFilter = 'all' | 'pinned' | 'font' | 'symbol' | 'text';
 
@@ -227,7 +228,7 @@ export function KitsView({
           <button
             type="button"
             onClick={() => onCreateOpenChange(!createOpen)}
-            className="min-h-[40px] px-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
+            className="min-h-[2.5rem] px-3.5 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
           >
             <Plus className="w-4 h-4 shrink-0" />
             <span>New Kit</span>
@@ -245,7 +246,7 @@ export function KitsView({
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(opt.id)}
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[2.125rem] px-3 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                 active
                   ? 'bg-[#111110] dark:bg-[#f4f4f0] text-white dark:text-[#111110] border-[#111110] dark:border-[#f4f4f0]'
                   : 'bg-white dark:bg-[#161614] text-[#5a5a54] dark:text-[#a1a19a] border-[#e4e4df] dark:border-[#2c2c27] hover:text-[#111110] dark:hover:text-[#f4f4f0]'
@@ -269,7 +270,7 @@ export function KitsView({
               type="button"
               onClick={() => onCreateOpenChange(false)}
               aria-label="Close create kit form"
-              className="min-w-[34px] min-h-[34px] rounded-lg hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
+              className="min-w-[2.125rem] min-h-[2.125rem] rounded-lg hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -282,7 +283,7 @@ export function KitsView({
                 key={tpl.id}
                 type="button"
                 onClick={() => handlePickStarterTemplate(tpl.id)}
-                className="min-h-[30px] px-2.5 rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:border-[#1d4ed8] text-xs font-medium cursor-pointer"
+                className="min-h-[1.875rem] px-2.5 rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:border-[#1d4ed8] text-xs font-medium cursor-pointer"
               >
                 {tpl.name}
               </button>
@@ -332,7 +333,7 @@ export function KitsView({
               type="button"
               onClick={() => setNewKitPinned((v) => !v)}
               aria-pressed={newKitPinned}
-              className={`min-h-[40px] px-3.5 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
+              className={`min-h-[2.5rem] px-3.5 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer ${
                 newKitPinned
                   ? 'bg-[#eff6ff] dark:bg-[#172033] text-[#1d4ed8] dark:text-[#60a5fa] border-[#1d4ed8]'
                   : 'bg-[#fafafa] dark:bg-[#0e0e0d] border-[#e4e4df] dark:border-[#2c2c27]'
@@ -346,13 +347,13 @@ export function KitsView({
               <button
                 type="button"
                 onClick={() => onCreateOpenChange(false)}
-                className="min-h-[40px] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] text-xs font-medium cursor-pointer"
+                className="min-h-[2.5rem] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] text-xs font-medium cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="min-h-[40px] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[2.5rem] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <PlusSquare className="w-4 h-4 shrink-0" />
                 <span>Create Kit</span>
@@ -382,14 +383,14 @@ export function KitsView({
               <button
                 type="button"
                 onClick={() => onBrowseStyle('font')}
-                className="min-h-[44px] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium cursor-pointer"
+                className="min-h-[2.75rem] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium cursor-pointer"
               >
                 Browse Fonts
               </button>
               <button
                 type="button"
                 onClick={() => onBrowseStyle('symbols')}
-                className="min-h-[44px] px-4 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] text-xs font-medium cursor-pointer"
+                className="min-h-[2.75rem] px-4 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] text-xs font-medium cursor-pointer"
               >
                 Browse Symbols
               </button>
@@ -429,7 +430,7 @@ export function KitsView({
                       <button
                         type="button"
                         onClick={() => handleSaveRename(kit.id)}
-                        className="min-w-[36px] min-h-[36px] rounded-lg bg-[#1d4ed8] text-white inline-flex items-center justify-center cursor-pointer"
+                        className="min-w-[2.25rem] min-h-[2.25rem] rounded-lg bg-[#1d4ed8] text-white inline-flex items-center justify-center cursor-pointer"
                         aria-label="Save kit name"
                       >
                         <Check className="w-4 h-4" />
@@ -457,7 +458,7 @@ export function KitsView({
                       }}
                       title="Add item to Kit"
                       aria-label={`Add item to ${kit.name}`}
-                      className="min-w-[36px] min-h-[36px] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
+                      className="min-w-[2.25rem] min-h-[2.25rem] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -471,7 +472,7 @@ export function KitsView({
                       title={kit.pinned ? 'Unpin Kit' : 'Pin Kit'}
                       aria-label={kit.pinned ? `Unpin ${kit.name}` : `Pin ${kit.name}`}
                       aria-pressed={kit.pinned}
-                      className={`min-w-[36px] min-h-[36px] rounded-lg border inline-flex items-center justify-center cursor-pointer ${
+                      className={`min-w-[2.25rem] min-h-[2.25rem] rounded-lg border inline-flex items-center justify-center cursor-pointer ${
                         kit.pinned
                           ? 'bg-[#eff6ff] dark:bg-[#172033] border-[#1d4ed8] text-[#1d4ed8] dark:text-[#60a5fa]'
                           : 'border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c]'
@@ -484,7 +485,7 @@ export function KitsView({
                       onClick={() => handleStartRename(kit.id, kit.name)}
                       title="Rename Kit"
                       aria-label={`Rename ${kit.name}`}
-                      className="min-w-[36px] min-h-[36px] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
+                      className="min-w-[2.25rem] min-h-[2.25rem] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -497,7 +498,7 @@ export function KitsView({
                       }}
                       title="Delete Kit"
                       aria-label={`Delete ${kit.name}`}
-                      className="min-w-[36px] min-h-[36px] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] text-[#b91c1c] dark:text-[#f87171] hover:bg-[#fef2f2] dark:hover:bg-[#2a1212] inline-flex items-center justify-center cursor-pointer"
+                      className="min-w-[2.25rem] min-h-[2.25rem] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] text-[#b91c1c] dark:text-[#f87171] hover:bg-[#fef2f2] dark:hover:bg-[#2a1212] inline-flex items-center justify-center cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -516,7 +517,7 @@ export function KitsView({
                           key={k}
                           type="button"
                           onClick={() => setInlineKind(k)}
-                          className={`min-h-[32px] px-2.5 rounded-lg border text-[11px] font-medium capitalize cursor-pointer ${
+                          className={`min-h-[2rem] px-2.5 rounded-lg border text-[0.6875rem] font-medium capitalize cursor-pointer ${
                             inlineKind === k
                               ? 'bg-[#111110] dark:bg-[#f4f4f0] text-white dark:text-[#111110] border-[#111110]'
                               : 'bg-white dark:bg-[#161614] border-[#e4e4df] dark:border-[#2c2c27]'
@@ -546,7 +547,7 @@ export function KitsView({
                       <button
                         type="submit"
                         disabled={!inlineValue.trim()}
-                        className="min-h-[36px] px-3 rounded-lg bg-[#1d4ed8] disabled:opacity-50 text-white text-xs font-medium cursor-pointer"
+                        className="min-h-[2.25rem] px-3 rounded-lg bg-[#1d4ed8] disabled:opacity-50 text-white text-xs font-medium cursor-pointer"
                       >
                         Add
                       </button>
@@ -570,11 +571,11 @@ export function KitsView({
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0 flex-1">
-                              <div className="text-[11px] text-[#5a5a54] dark:text-[#a1a19a] capitalize">
+                              <div className="text-[0.6875rem] text-[#5a5a54] dark:text-[#a1a19a] capitalize">
                                 {item.kind} · {item.label}
                               </div>
-                              <div className="font-glyph-preview text-sm md:text-base font-medium break-words whitespace-pre-wrap mt-0.5">
-                                {item.value}
+                              <div className="text-sm md:text-base break-words whitespace-pre-wrap mt-0.5">
+                                <GlyphTextPreview text={item.value} />
                               </div>
                             </div>
                             <div className="flex items-center gap-1 shrink-0">
@@ -586,7 +587,7 @@ export function KitsView({
                                   notifyStoreChanged();
                                 }}
                                 aria-label={`Move ${item.label} up`}
-                                className="min-w-[32px] min-h-[32px] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
+                                className="min-w-[2rem] min-h-[2rem] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
                               >
                                 <ArrowUp className="w-3.5 h-3.5" />
                               </button>
@@ -598,7 +599,7 @@ export function KitsView({
                                   notifyStoreChanged();
                                 }}
                                 aria-label={`Move ${item.label} down`}
-                                className="min-w-[32px] min-h-[32px] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
+                                className="min-w-[2rem] min-h-[2rem] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] disabled:opacity-30 inline-flex items-center justify-center cursor-pointer"
                               >
                                 <ArrowDown className="w-3.5 h-3.5" />
                               </button>
@@ -610,7 +611,7 @@ export function KitsView({
                                   showToast('Removed item', 'info');
                                 }}
                                 aria-label={`Remove ${item.label}`}
-                                className="min-w-[32px] min-h-[32px] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] text-[#b91c1c] dark:text-[#f87171] inline-flex items-center justify-center cursor-pointer"
+                                className="min-w-[2rem] min-h-[2rem] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] text-[#b91c1c] dark:text-[#f87171] inline-flex items-center justify-center cursor-pointer"
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
@@ -621,7 +622,7 @@ export function KitsView({
                             <button
                               type="button"
                               onClick={() => void handleCopyItem(item)}
-                              className={`min-h-[36px] px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                              className={`min-h-[2.25rem] px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                                 isCopied
                                   ? 'bg-[#1d4ed8] text-white'
                                   : 'bg-[#111110] dark:bg-[#f4f4f0] text-white dark:text-[#111110]'

@@ -327,6 +327,71 @@ export function applyFontStyle(text: string, style: Pick<FontStyleDefinition, 'b
   return `${style.prefix}${joined}${style.suffix}`;
 }
 
+const COMBINING_DIACRITICS_REGEX = /[\u0300-\u036f]/g;
+
+const REVERSE_CHAR_MAP: Record<string, string> = (() => {
+  const rev: Record<string, string> = {};
+  const reversibleStyleIds = [
+    'bold',
+    'italic',
+    'boldItalic',
+    'serifBold',
+    'sansBold',
+    'sansItalic',
+    'sansBoldItalic',
+    'script',
+    'boldScript',
+    'gothic',
+    'boldGothic',
+    'doubleStruck',
+    'monospace',
+    'bubble',
+    'solidBubble',
+    'squared',
+    'negativeSquared',
+    'smallCaps',
+    'tinyCaps',
+    'vaporwave',
+    'superscript',
+    'subscript',
+    'parenthesized',
+    'greekLook',
+    'runic',
+    'aestheticSoft',
+    'asianClan',
+    'elderRune',
+    'fancyCurl',
+  ];
+  for (const styleId of reversibleStyleIds) {
+    const map = CHAR_MAPS[styleId];
+    if (!map) continue;
+    for (const [ascii, styled] of Object.entries(map)) {
+      if (styled && !rev[styled]) {
+        rev[styled] = ascii;
+      }
+    }
+  }
+  return rev;
+})();
+
+export function stripUnicodeCombiners(text: string): string {
+  return text.replace(COMBINING_DIACRITICS_REGEX, '');
+}
+
+export function toPlainUnicodeText(text: string): string {
+  if (!text) return '';
+  const noMarks = stripUnicodeCombiners(text);
+  let out = '';
+  for (const ch of noMarks) {
+    if (ch === '\u3000') {
+      out += ' ';
+    } else {
+      out += REVERSE_CHAR_MAP[ch] ?? ch;
+    }
+  }
+  return out;
+}
+
 export const BUILTIN_FONT_STYLES: FontStyleDefinition[] = [
   { id: 'bold', name: 'Bold Serif', category: 'Popular', tags: 'bold heavy strong title', baseStyleId: 'bold', prefix: '', suffix: '', separator: '', combiner: '' },
   { id: 'sansBold', name: 'Bold Sans', category: 'Popular', tags: 'bold clean modern sans', baseStyleId: 'sansBold', prefix: '', suffix: '', separator: '', combiner: '' },

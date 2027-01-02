@@ -27,6 +27,31 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function isAdmin() {
+      return isSignedIn()
+        && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+          || (
+            request.auth.token.email == 'vivanpatel981@gmail.com'
+            && request.auth.token.email_verified == true
+          )
+        );
+    }
+
+    function isValidFeedback(data, docId) {
+      return data.keys().hasAll(['id', 'category', 'rating', 'message', 'includeDeviceInfo', 'createdAt'])
+        && data.keys().hasOnly(['id', 'category', 'rating', 'message', 'email', 'includeDeviceInfo', 'deviceSummary', 'createdAt'])
+        && data.id == docId
+        && docId.matches('^fb_[a-zA-Z0-9_\\-]{6,60}$')
+        && data.category in ['bug', 'feature', 'font-request', 'other']
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 1000
+        && data.includeDeviceInfo is bool
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('deviceSummary' in data) || (data.deviceSummary is string && data.deviceSummary.size() <= 160))
+        && data.createdAt == request.time;
+    }
+
     function isHexColor(val) {
       return val is string && val.size() <= 16 && val.matches('^#[0-9a-fA-F]{6}$');
     }
@@ -226,6 +251,18 @@ service cloud.firestore {
         && incoming().diff(existing()).affectedKeys().hasOnly(['usageCount', 'updatedAt'])
         && incoming().usageCount == existing().usageCount + 1;
       allow delete: if isSignedIn() && isValidId(backgroundId) && existing().createdBy == request.auth.uid;
+    }
+
+    // Admin registry (managed only in Firebase Console)
+    match /admins/{adminId} {
+      allow read, write: if false;
+    }
+
+    // Anonymous Cloud Feedback (anyone may submit valid feedback; only admin may read or delete)
+    match /feedback/{feedbackId} {
+      allow create: if isValidId(feedbackId) && isValidFeedback(incoming(), feedbackId);
+      allow get, list, delete: if isAdmin();
+      allow update: if false;
     }
   }
 }

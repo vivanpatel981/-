@@ -14,7 +14,6 @@ export default function nextConfig(phase: string): NextConfig {
     },
     // Allow access to remote image placeholder.
     images: {
-      unoptimized: true,
       remotePatterns: [
         {
           protocol: 'https',
@@ -24,7 +23,6 @@ export default function nextConfig(phase: string): NextConfig {
         },
       ],
     },
-    output: 'export',
     transpilePackages: ['motion'],
     webpack: (config, {dev}) => {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

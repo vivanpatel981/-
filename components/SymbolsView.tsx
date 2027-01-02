@@ -213,7 +213,7 @@ export function SymbolsView({
     <div className="space-y-4">
       {/* Toolbar Row: Search + Add to Text Mode */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="relative flex-1 min-w-[200px]">
+        <div className="relative flex-1 min-w-[12.5rem]">
           <Search className="w-4 h-4 text-[#5a5a54] dark:text-[#a1a19a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <label htmlFor="symbols-search" className="sr-only">
             Search symbols and emojis by keyword
@@ -247,7 +247,7 @@ export function SymbolsView({
           type="button"
           onClick={() => setAddToTextMode((v) => !v)}
           aria-pressed={addToTextMode}
-          className={`min-h-[40px] px-3.5 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
+          className={`min-h-[2.5rem] px-3.5 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer ${
             addToTextMode
               ? 'bg-[#1d4ed8] text-white border-[#1d4ed8]'
               : 'bg-white dark:bg-[#161614] border-[#e4e4df] dark:border-[#2c2c27] text-[#111110] dark:text-[#f4f4f0]'
@@ -284,7 +284,7 @@ export function SymbolsView({
                       })
                     }
                     aria-label={`Copy ${rec.label}`}
-                    className="font-glyph-preview min-h-[40px] px-3 rounded-xl bg-[#fafafa] dark:bg-[#0e0e0d] border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-base flex items-center gap-1.5 cursor-pointer"
+                    className="font-glyph-preview min-h-[2.5rem] px-3 rounded-xl bg-[#fafafa] dark:bg-[#0e0e0d] border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-base flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>{rec.value}</span>
                   </button>
@@ -305,7 +305,7 @@ export function SymbolsView({
                 return (
                   <div
                     key={item.id}
-                    className={`min-h-[82px] p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 transition-colors ${
+                    className={`min-h-[5.125rem] p-2.5 rounded-xl border flex flex-col justify-between gap-1.5 transition-colors ${
                       isWide ? 'col-span-2' : ''
                     } ${
                       isCopied
@@ -329,7 +329,7 @@ export function SymbolsView({
                         )}
                         <span>{item.value}</span>
                       </div>
-                      <span className="text-[11px] opacity-75 truncate block w-full">
+                      <span className="text-[0.6875rem] opacity-75 truncate block w-full">
                         {item.label}
                       </span>
                     </button>
@@ -339,7 +339,7 @@ export function SymbolsView({
                         type="button"
                         onClick={() => void handleSelectSymbol(item)}
                         aria-label={`${addToTextMode ? 'Append' : 'Copy'} ${item.label}`}
-                        className="min-h-[32px] px-2 rounded-lg text-[11px] font-medium inline-flex items-center gap-1 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
+                        className="min-h-[2rem] px-2 rounded-lg text-[0.6875rem] font-medium inline-flex items-center gap-1 hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
                       >
                         {isCopied ? (
                           <Check className="w-3 h-3 shrink-0" />
@@ -362,7 +362,7 @@ export function SymbolsView({
                         }
                         title="Add to Kit"
                         aria-label={`Add ${item.label} to Kit`}
-                        className={`min-w-[32px] min-h-[32px] rounded-lg inline-flex items-center justify-center cursor-pointer ${
+                        className={`min-w-[2rem] min-h-[2rem] rounded-lg inline-flex items-center justify-center cursor-pointer ${
                           isCopied
                             ? 'text-white hover:bg-white/15'
                             : 'text-[#1d4ed8] dark:text-[#60a5fa] hover:bg-[#eff6ff] dark:hover:bg-[#172033]'
@@ -391,7 +391,7 @@ export function SymbolsView({
                     type="button"
                     onClick={() => void handleSelectEmoji(char, 'Recent emoji')}
                     aria-label={`Copy emoji ${char}`}
-                    className="min-w-[44px] min-h-[44px] rounded-xl bg-[#fafafa] dark:bg-[#0e0e0d] border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-2xl flex items-center justify-center cursor-pointer"
+                    className="min-w-[2.75rem] min-h-[2.75rem] rounded-xl bg-[#fafafa] dark:bg-[#0e0e0d] border border-[#e4e4df] dark:border-[#2c2c27] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-2xl flex items-center justify-center cursor-pointer"
                   >
                     {char}
                   </button>
@@ -422,7 +422,7 @@ export function SymbolsView({
                       title={item.name}
                       aria-label={`${addToTextMode ? 'Add' : 'Copy'} ${item.name}`}
                       onClick={() => void handleSelectEmoji(item.char, item.name)}
-                      className="flex-1 min-h-[40px] text-2xl flex items-center justify-center cursor-pointer"
+                      className="flex-1 min-h-[2.5rem] text-2xl flex items-center justify-center cursor-pointer"
                     >
                       {item.char}
                     </button>
@@ -437,7 +437,7 @@ export function SymbolsView({
                       }
                       title={`Add ${item.name} to Kit`}
                       aria-label={`Add ${item.name} to Kit`}
-                      className={`min-w-[28px] min-h-[36px] rounded-lg inline-flex items-center justify-center cursor-pointer ${
+                      className={`min-w-[1.75rem] min-h-[2.25rem] rounded-lg inline-flex items-center justify-center cursor-pointer ${
                         isCopied
                           ? 'text-white hover:bg-white/15'
                           : 'text-[#5a5a54] dark:text-[#a1a19a] hover:text-[#1d4ed8] dark:hover:text-[#60a5fa]'

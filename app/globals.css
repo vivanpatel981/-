@@ -8,7 +8,7 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/NotoSansMath-Regular.woff2") format("woff2");
-  unicode-range: U+00A0-10FFFF;
+  unicode-range: U+0300-030C, U+0310-0312, U+0315, U+0323, U+0326-0327, U+032C-0333, U+0338, U+033A, U+033F, U+0346, U+034D, U+2000-27FF, U+2900-2BFF, U+1D400-1D7FF, U+1EE00-1EEFF;
 }
 
 @font-face {
@@ -17,7 +17,7 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/NotoSansSymbols2-Combiners.woff2") format("woff2");
-  unicode-range: U+0300-03FF, U+2000-2BFF, U+1D400-1D7FF;
+  unicode-range: U+2218-2219, U+2299, U+22C4-22C6, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+2981, U+29BF, U+29EB;
 }
 
 @font-face {
@@ -26,13 +26,13 @@
   font-weight: 400;
   font-display: swap;
   src: url("/fonts/NotoSansSymbols-Regular.woff2") format("woff2");
-  unicode-range: U+20DD-2BFF, U+1F000-1FAFF;
+  unicode-range: U+20DD-20E0, U+20E2-20E4, U+2460-24FF, U+1F110-1F190;
 }
 
 @layer base {
   :root {
     --font-display: "Bricolage Grotesque", "Noto Sans", sans-serif;
-    --font-sans: "DM Sans", "Glyphink Math", "Glyphink Combiners", "Glyphink Symbols", "Noto Sans Math", "Noto Sans", "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Sans Runic", "Noto Sans Armenian", "Noto Sans Canadian Aboriginal", "Noto Sans Cherokee", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", system-ui, sans-serif;
+    --font-sans: "DM Sans", "Noto Sans", "Glyphink Math", "Glyphink Symbols", "Glyphink Combiners", "Noto Sans Math", "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Sans Runic", "Noto Sans Armenian", "Noto Sans Canadian Aboriginal", "Noto Sans Cherokee", "Noto Sans Thai", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", system-ui, sans-serif;
     --font-mono: "IBM Plex Mono", monospace;
     --bg-canvas: #fafafa;
     --bg-surface: #ffffff;
@@ -70,6 +70,7 @@
   }
 
   html {
+    font-size: 75%;
     overflow-x: clip;
   }
 
@@ -97,6 +98,7 @@
 
 .font-glyph-preview {
   font-family: var(--font-sans);
+  font-weight: 400;
   font-synthesis: style weight;
   font-variant-ligatures: normal;
 }
@@ -106,7 +108,7 @@
 .bg-checkerboard {
   background-color: #ffffff;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='8' height='8' fill='%23e4e4df'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23e4e4df'/%3E%3C/svg%3E");
-  background-size: 16px 16px;
+  background-size: 1rem 1rem;
 }
 
 .dark .bg-checkerboard {

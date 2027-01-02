@@ -30,8 +30,8 @@ export function AdSlot({ placement = 'footer', slotId, children }: AdSlotProps) 
       data-ad-slot={configuredSlot || undefined}
       className="w-full max-w-6xl mx-auto px-4 md:px-8 pb-4"
     >
-      <div className="w-full h-[50px] md:h-[60px] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] px-3 flex items-center justify-between gap-3 overflow-hidden">
-        <span className="text-[10px] font-medium uppercase tracking-wider text-[#5a5a54] dark:text-[#a1a19a] shrink-0">
+      <div className="w-full h-[3.125rem] md:h-[3.75rem] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] px-3 flex items-center justify-between gap-3 overflow-hidden">
+        <span className="text-[0.625rem] font-medium uppercase tracking-wider text-[#5a5a54] dark:text-[#a1a19a] shrink-0">
           Ad
         </span>
         <div className="flex-1 min-w-0 flex items-center justify-center overflow-hidden">

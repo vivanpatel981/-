@@ -20,6 +20,7 @@ import type { EmojiCategory, SymbolItem } from '@/lib/symbols-data';
 import { useApp } from './AppContext';
 import { SymbolsView, type CombinedSymbolCategory } from './SymbolsView';
 import { KitPickerPopover, type PendingKitItem } from './KitPickerPopover';
+import { GlyphTextPreview } from './GlyphTextPreview';
 import { saveToGallery } from '@/lib/local-store';
 
 export type FontSubTab = 'font' | 'symbols';
@@ -147,7 +148,7 @@ export function FontView({
         {subTab === 'font' && (
           <div className="flex flex-wrap items-center gap-2">
             {searchOpen ? (
-              <div className="relative flex-1 min-w-[180px] sm:w-64">
+              <div className="relative flex-1 min-w-[11.25rem] sm:w-64">
                 <Search className="w-4 h-4 text-[#5a5a54] dark:text-[#a1a19a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <label htmlFor="font-search" className="sr-only">
                   Search fonts by name, script, or category
@@ -181,7 +182,7 @@ export function FontView({
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Open font search"
-                className="min-w-[40px] min-h-[40px] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] flex items-center justify-center cursor-pointer"
+                className="min-w-[2.5rem] min-h-[2.5rem] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] flex items-center justify-center cursor-pointer"
               >
                 <Search className="w-4 h-4" />
               </button>
@@ -211,7 +212,7 @@ export function FontView({
             type="button"
             onClick={() => void handlePaste()}
             aria-label="Paste text from clipboard"
-            className="min-h-[44px] px-3 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="min-h-[2.75rem] px-3 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <ClipboardPaste className="w-4 h-4 shrink-0" />
             <span className="hidden sm:inline">Paste</span>
@@ -221,13 +222,13 @@ export function FontView({
               type="button"
               onClick={() => onTextChange('')}
               aria-label="Clear text input"
-              className="min-w-[44px] min-h-[44px] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] flex items-center justify-center cursor-pointer"
+              className="min-w-[2.75rem] min-h-[2.75rem] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
-        <div className="flex items-center justify-between text-[11px] text-[#5a5a54] dark:text-[#a1a19a] px-1">
+        <div className="flex items-center justify-between text-[0.6875rem] text-[#5a5a54] dark:text-[#a1a19a] px-1">
           <span>
             Script: {detected.name}
             {detected.isRtl ? ' · RTL' : ''}
@@ -275,9 +276,9 @@ export function FontView({
                       </div>
                       <div
                         dir={detected.isRtl ? 'rtl' : 'ltr'}
-                        className="font-glyph-preview text-base md:text-lg break-words leading-snug"
+                        className="text-base md:text-lg break-words leading-snug"
                       >
-                        {rendered}
+                        <GlyphTextPreview text={rendered} />
                       </div>
                     </div>
 
@@ -301,7 +302,7 @@ export function FontView({
                         }
                         title={`Add ${style.name} to Kit`}
                         aria-label={`Add ${style.name} to Kit`}
-                        className="min-w-[40px] min-h-[44px] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:border-[#1d4ed8] text-[#1d4ed8] dark:text-[#60a5fa] inline-flex items-center justify-center cursor-pointer"
+                        className="min-w-[2.5rem] min-h-[2.75rem] rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:border-[#1d4ed8] text-[#1d4ed8] dark:text-[#60a5fa] inline-flex items-center justify-center cursor-pointer"
                       >
                         <BookmarkPlus className="w-4 h-4" />
                       </button>
@@ -310,7 +311,7 @@ export function FontView({
                         type="button"
                         onClick={() => void handleCopy(style, rendered)}
                         aria-label={`Copy ${style.name}`}
-                        className={`min-h-[44px] px-3.5 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                        className={`min-h-[2.75rem] px-3.5 rounded-xl text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                           isCopied
                             ? 'bg-[#1d4ed8] text-white'
                             : 'bg-[#f2f2ef] dark:bg-[#1f1f1c] text-[#111110] dark:text-[#f4f4f0] hover:bg-[#111110] hover:text-white dark:hover:bg-[#f4f4f0] dark:hover:text-[#111110]'

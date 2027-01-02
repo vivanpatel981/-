@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Type,
@@ -17,11 +18,15 @@ import {
   Bookmark,
   Plus,
   SlidersHorizontal,
+  PenLine,
+  MessageSquarePlus,
+  ShieldCheck,
 } from 'lucide-react';
 import { useApp } from './AppContext';
 import { PwaRegister, PWAInstallButton } from './PwaManager';
 import { AdSlot } from './AdSlot';
 import type { FontCategory } from '@/lib/font-transforms';
+import type { LegalSectionId } from '@/lib/site-policies';
 import {
   EMOJI_CATEGORIES,
   SYMBOL_CATEGORIES,
@@ -50,7 +55,7 @@ export const SYMBOL_SIDEBAR_CATEGORIES: CombinedSymbolCategory[] = [
 
 export const EMOJI_SIDEBAR_CATEGORIES: EmojiCategory[] = [...EMOJI_CATEGORIES];
 
-export type NavSection = 'style' | 'studio' | 'kits' | 'library';
+export type NavSection = 'style' | 'studio' | 'edit' | 'kits' | 'library' | 'feedback' | 'legal';
 export type SidebarStyleSubTab = 'font' | 'symbols';
 
 interface NavSubTabItem<T extends string = string> {
@@ -80,6 +85,12 @@ const NAV_GROUPS: NavGroupConfig[] = [
     id: 'studio',
     label: 'Studio',
     Icon: SlidersHorizontal,
+    subTabs: [],
+  },
+  {
+    id: 'edit',
+    label: 'Edit',
+    Icon: PenLine,
     subTabs: [],
   },
   {
@@ -362,12 +373,14 @@ export function AppShell({
   activeFontCategory = 'All',
   activeSymbolCategory = 'All',
   activeEmojiCategory = 'All',
+  activeLegalSection = 'privacy',
   onNavigate,
   onSelectStyleSubTab,
   onSelectFontCategory,
   onSelectSymbolCategory,
   onSelectEmojiCategory,
   onCreateKit,
+  onOpenLegal,
   children,
 }: {
   active: NavSection;
@@ -375,20 +388,25 @@ export function AppShell({
   activeFontCategory?: FontCategory;
   activeSymbolCategory?: CombinedSymbolCategory;
   activeEmojiCategory?: EmojiCategory;
+  activeLegalSection?: LegalSectionId;
   onNavigate: (section: NavSection) => void;
   onSelectStyleSubTab?: (sub: SidebarStyleSubTab) => void;
   onSelectFontCategory?: (cat: FontCategory) => void;
   onSelectSymbolCategory?: (cat: CombinedSymbolCategory) => void;
   onSelectEmojiCategory?: (cat: EmojiCategory) => void;
   onCreateKit?: () => void;
+  onOpenLegal?: (section: LegalSectionId) => void;
   children: React.ReactNode;
 }) {
   const { theme, toggleTheme } = useApp();
   const [expandedGroups, setExpandedGroups] = useState<Record<NavSection, boolean>>({
     style: true,
     studio: false,
+    edit: false,
     kits: false,
     library: false,
+    feedback: false,
+    legal: false,
   });
   const [prevActive, setPrevActive] = useState<NavSection>(active);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
@@ -413,8 +431,11 @@ export function AppShell({
   const activeSubTabs: Record<NavSection, string> = {
     style: activeStyleSubTab,
     studio: '',
+    edit: '',
     kits: '',
     library: '',
+    feedback: '',
+    legal: '',
   };
 
   const handleToggleGroupDesktop = (section: NavSection) => {
@@ -549,20 +570,94 @@ export function AppShell({
           onCreateKit={handleCreateKitFromSidebar}
         />
 
-        <div className="p-3 border-t border-[#e4e4df] dark:border-[#2c2c27] space-y-2">
+        <div className="p-3 border-t border-[#e4e4df] dark:border-[#2c2c27] space-y-1.5">
           <PWAInstallButton compact={desktopCollapsed} />
+
+          <button
+            type="button"
+            onClick={() => onNavigate('feedback')}
+            aria-current={active === 'feedback' ? 'page' : undefined}
+            aria-label={desktopCollapsed ? 'Feedback' : undefined}
+            title={desktopCollapsed ? 'Feedback' : undefined}
+            className={`w-full min-h-[38px] rounded-xl flex items-center text-xs font-medium transition-colors cursor-pointer ${
+              desktopCollapsed ? 'justify-center px-0' : 'justify-between px-3'
+            } ${
+              active === 'feedback'
+                ? 'bg-[#eff6ff] dark:bg-[#172033] text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                : 'text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] hover:text-[#111110] dark:hover:text-[#f4f4f0]'
+            }`}
+          >
+            {!desktopCollapsed && <span>Feedback</span>}
+            <MessageSquarePlus className="w-4 h-4 shrink-0" />
+          </button>
+
+          {desktopCollapsed && (
+            <button
+              type="button"
+              onClick={() => onOpenLegal?.('privacy')}
+              aria-current={active === 'legal' ? 'page' : undefined}
+              aria-label="Privacy Policy and Terms"
+              title="Privacy Policy & Terms"
+              className={`w-full min-h-[38px] rounded-xl flex items-center justify-center px-0 text-xs font-medium transition-colors cursor-pointer ${
+                active === 'legal'
+                  ? 'bg-[#eff6ff] dark:bg-[#172033] text-[#1d4ed8] dark:text-[#60a5fa]'
+                  : 'text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] hover:text-[#111110] dark:hover:text-[#f4f4f0]'
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+            </button>
+          )}
+
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             title={desktopCollapsed ? (theme === 'dark' ? 'Light mode' : 'Dark mode') : undefined}
-            className={`w-full min-h-[40px] rounded-xl flex items-center text-xs font-medium text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors cursor-pointer ${
+            className={`w-full min-h-[38px] rounded-xl flex items-center text-xs font-medium text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors cursor-pointer ${
               desktopCollapsed ? 'justify-center px-0' : 'justify-between px-3'
             }`}
           >
             {!desktopCollapsed && <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>}
             {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+
+          {!desktopCollapsed && (
+            <div className="pt-1.5 px-2 border-t border-[#e4e4df] dark:border-[#2c2c27] flex items-center justify-between gap-2 text-[11px] text-[#5a5a54] dark:text-[#a1a19a]">
+              <button
+                type="button"
+                onClick={() => onOpenLegal?.('privacy')}
+                className={`hover:text-[#111110] dark:hover:text-[#f4f4f0] cursor-pointer ${
+                  active === 'legal' && activeLegalSection === 'privacy'
+                    ? 'text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                    : ''
+                }`}
+              >
+                Privacy
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenLegal?.('terms')}
+                className={`hover:text-[#111110] dark:hover:text-[#f4f4f0] cursor-pointer ${
+                  active === 'legal' && activeLegalSection === 'terms'
+                    ? 'text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                    : ''
+                }`}
+              >
+                Terms
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenLegal?.('about')}
+                className={`hover:text-[#111110] dark:hover:text-[#f4f4f0] cursor-pointer ${
+                  active === 'legal' && activeLegalSection === 'about'
+                    ? 'text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                    : ''
+                }`}
+              >
+                About
+              </button>
+            </div>
+          )}
         </div>
       </aside>
 
@@ -629,16 +724,76 @@ export function AppShell({
                 onCreateKit={handleCreateKitFromSidebar}
               />
 
-              <div className="p-3 border-t border-[#e4e4df] dark:border-[#2c2c27] space-y-2">
+              <div className="p-3 border-t border-[#e4e4df] dark:border-[#2c2c27] space-y-1.5">
                 <PWAInstallButton />
                 <button
                   type="button"
+                  onClick={() => {
+                    onNavigate('feedback');
+                    setMobileDrawerOpen(false);
+                  }}
+                  aria-current={active === 'feedback' ? 'page' : undefined}
+                  className={`w-full min-h-[38px] px-3 rounded-xl flex items-center justify-between text-xs font-medium transition-colors cursor-pointer ${
+                    active === 'feedback'
+                      ? 'bg-[#eff6ff] dark:bg-[#172033] text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                      : 'text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] hover:text-[#111110] dark:hover:text-[#f4f4f0]'
+                  }`}
+                >
+                  <span>Feedback</span>
+                  <MessageSquarePlus className="w-4 h-4 shrink-0" />
+                </button>
+                <button
+                  type="button"
                   onClick={toggleTheme}
-                  className="w-full min-h-[40px] px-3 rounded-xl flex items-center justify-between text-xs font-medium text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors cursor-pointer"
+                  className="w-full min-h-[38px] px-3 rounded-xl flex items-center justify-between text-xs font-medium text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors cursor-pointer"
                 >
                   <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
                   {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                 </button>
+                <div className="pt-1.5 px-2 border-t border-[#e4e4df] dark:border-[#2c2c27] flex items-center justify-between gap-2 text-[11px] text-[#5a5a54] dark:text-[#a1a19a]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenLegal?.('privacy');
+                      setMobileDrawerOpen(false);
+                    }}
+                    className={`py-1 hover:text-[#111110] dark:hover:text-[#f4f4f0] cursor-pointer ${
+                      active === 'legal' && activeLegalSection === 'privacy'
+                        ? 'text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                        : ''
+                    }`}
+                  >
+                    Privacy Policy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenLegal?.('terms');
+                      setMobileDrawerOpen(false);
+                    }}
+                    className={`py-1 hover:text-[#111110] dark:hover:text-[#f4f4f0] cursor-pointer ${
+                      active === 'legal' && activeLegalSection === 'terms'
+                        ? 'text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                        : ''
+                    }`}
+                  >
+                    Terms
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenLegal?.('about');
+                      setMobileDrawerOpen(false);
+                    }}
+                    className={`py-1 hover:text-[#111110] dark:hover:text-[#f4f4f0] cursor-pointer ${
+                      active === 'legal' && activeLegalSection === 'about'
+                        ? 'text-[#1d4ed8] dark:text-[#60a5fa] font-semibold'
+                        : ''
+                    }`}
+                  >
+                    About
+                  </button>
+                </div>
               </div>
             </motion.aside>
           </div>
@@ -689,15 +844,42 @@ export function AppShell({
         </header>
 
         {/* Scrollable Content */}
-        <main
-          className={`flex-1 w-full max-w-6xl mx-auto px-2.5 sm:px-4 md:px-8 ${
-            active === 'studio'
-              ? 'py-1.5 md:py-4 pb-1.5 md:pb-4 overflow-hidden'
-              : 'py-2.5 md:py-8 pb-4 md:pb-8'
-          }`}
-        >
+        <main className="flex-1 w-full max-w-6xl mx-auto px-2.5 sm:px-4 md:px-8 py-2.5 md:py-8 pb-4 md:pb-8">
           {children}
         </main>
+
+        {/* Compact Website & Legal Footer */}
+        <footer className="w-full border-t border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614]">
+          <div className="w-full max-w-6xl mx-auto px-3 sm:px-4 md:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5a5a54] dark:text-[#a1a19a]">
+            <span>Glyphink</span>
+            <nav aria-label="Footer links" className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/feedback"
+                className="hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors"
+              >
+                Feedback
+              </Link>
+              <Link
+                href="/privacy"
+                className="hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors"
+              >
+                Terms of Use
+              </Link>
+              <Link
+                href="/about"
+                className="hover:text-[#111110] dark:hover:text-[#f4f4f0] transition-colors"
+              >
+                About
+              </Link>
+            </nav>
+          </div>
+        </footer>
 
         {/* Non-intrusive collapsible ad slot strictly outside Sidebar and Canvas */}
         <AdSlot placement="footer" />

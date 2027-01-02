@@ -310,6 +310,48 @@
         }
       },
       "required": ["ownerId", "type", "title", "content", "meta", "createdAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "Anonymous user feedback submitted without login; readable and deletable by admin only.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^fb_[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["bug", "feature", "font-request", "other"]
+        },
+        "rating": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "includeDeviceInfo": {
+          "type": "boolean"
+        },
+        "deviceSummary": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "category", "rating", "message", "includeDeviceInfo", "createdAt"]
     }
   },
   "firestore": {
@@ -332,6 +374,10 @@
     "/shared_backgrounds/{backgroundId}": {
       "schema": { "$ref": "#/entities/SharedBackground" },
       "description": "Global community library of deduplicated AI canvas background recipes."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "Anonymous public feedback submissions; strictly private reads and deletes by admin."
     }
   }
 }

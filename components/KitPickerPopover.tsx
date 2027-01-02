@@ -11,6 +11,7 @@ import {
   type KitFontStyleMeta,
 } from '@/lib/kits-store';
 import { useApp } from './AppContext';
+import { GlyphTextPreview } from './GlyphTextPreview';
 
 export interface PendingKitItem {
   kind: KitItemKind;
@@ -107,14 +108,14 @@ export function KitPickerPopover({
               <span>Save to Kit</span>
             </h2>
             <p className="text-xs text-[#5a5a54] dark:text-[#a1a19a] truncate mt-0.5">
-              {item.label}: {item.value}
+              {item.label}: <GlyphTextPreview text={item.value} />
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close Save to Kit"
-            className="min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center text-[#5a5a54] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] cursor-pointer"
+            className="min-w-[2.25rem] min-h-[2.25rem] rounded-lg flex items-center justify-center text-[#5a5a54] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -131,7 +132,7 @@ export function KitPickerPopover({
                   key={kit.id}
                   type="button"
                   onClick={() => handleAddToExisting(kit)}
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:border-[#1d4ed8] flex items-center justify-between gap-2 text-left cursor-pointer transition-colors"
+                  className="w-full min-h-[2.75rem] px-3 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] hover:border-[#1d4ed8] flex items-center justify-between gap-2 text-left cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     {kit.pinned && (
@@ -168,7 +169,7 @@ export function KitPickerPopover({
             />
             <button
               type="submit"
-              className="min-h-[44px] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="min-h-[2.75rem] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <Plus className="w-4 h-4 shrink-0" />
               <span>Create &amp; Add</span>

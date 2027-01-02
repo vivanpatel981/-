@@ -115,8 +115,8 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
         aria-label="Install Glyphink app"
         className={
           compact
-            ? 'min-w-[36px] min-h-[36px] px-2 rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] text-[#1d4ed8] dark:text-[#60a5fa] inline-flex items-center justify-center gap-1 text-xs font-medium cursor-pointer'
-            : 'w-full min-h-[40px] px-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium flex items-center justify-between gap-2 transition-colors cursor-pointer'
+            ? 'min-w-[2.25rem] min-h-[2.25rem] px-2 rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] text-[#1d4ed8] dark:text-[#60a5fa] inline-flex items-center justify-center gap-1 text-xs font-medium cursor-pointer'
+            : 'w-full min-h-[2.5rem] px-3 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium flex items-center justify-between gap-2 transition-colors cursor-pointer'
         }
       >
         {!compact && <span>Install app</span>}
@@ -134,8 +134,8 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
           aria-label="Install Glyphink on iPhone or iPad"
           className={
             compact
-              ? 'min-w-[36px] min-h-[36px] px-2 rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] text-[#111110] dark:text-[#f4f4f0] inline-flex items-center justify-center cursor-pointer'
-              : 'w-full min-h-[40px] px-3 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] text-xs font-medium text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] flex items-center justify-between gap-2 cursor-pointer'
+              ? 'min-w-[2.25rem] min-h-[2.25rem] px-2 rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] bg-[#fafafa] dark:bg-[#0e0e0d] text-[#111110] dark:text-[#f4f4f0] inline-flex items-center justify-center cursor-pointer'
+              : 'w-full min-h-[2.5rem] px-3 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] text-xs font-medium text-[#5a5a54] dark:text-[#a1a19a] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] flex items-center justify-between gap-2 cursor-pointer'
           }
         >
           {!compact && <span>Add to Home</span>}
@@ -156,7 +156,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Close install guide"
-                  className="min-w-[32px] min-h-[32px] rounded-lg hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
+                  className="min-w-[2rem] min-h-[2rem] rounded-lg hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] inline-flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -169,7 +169,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full min-h-[40px] rounded-xl bg-[#111110] dark:bg-[#f4f4f0] text-white dark:text-[#111110] text-sm font-medium cursor-pointer"
+                className="w-full min-h-[2.5rem] rounded-xl bg-[#111110] dark:bg-[#f4f4f0] text-white dark:text-[#111110] text-sm font-medium cursor-pointer"
               >
                 Got it
               </button>

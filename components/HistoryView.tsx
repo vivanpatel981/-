@@ -26,6 +26,7 @@ import {
 } from '@/lib/local-store';
 import { useApp } from './AppContext';
 import { GlyphSvgPreview } from './GlyphSvgPreview';
+import { GlyphTextPreview } from './GlyphTextPreview';
 
 type StoreTab = 'history' | 'gallery';
 export type KindFilter = 'all' | 'font' | 'symbol' | 'emoji';
@@ -176,7 +177,7 @@ export function HistoryView({
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(opt.id)}
-              className={`min-h-[34px] px-3 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[2.125rem] px-3 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap cursor-pointer ${
                 active
                   ? 'bg-[#111110] dark:bg-[#f4f4f0] text-white dark:text-[#111110] border-[#111110] dark:border-[#f4f4f0]'
                   : 'bg-white dark:bg-[#161614] text-[#5a5a54] dark:text-[#a1a19a] border-[#e4e4df] dark:border-[#2c2c27] hover:text-[#111110] dark:hover:text-[#f4f4f0]'
@@ -190,7 +191,7 @@ export function HistoryView({
 
       {/* Search + Backup + Clear */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative flex-1 min-w-[200px]">
+        <div className="relative flex-1 min-w-[12.5rem]">
           <Search className="w-4 h-4 text-[#5a5a54] dark:text-[#a1a19a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <label htmlFor="store-search" className="sr-only">
             Search saved items
@@ -232,7 +233,7 @@ export function HistoryView({
         <button
           type="button"
           onClick={() => importInputRef.current?.click()}
-          className="min-h-[40px] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          className="min-h-[2.5rem] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
         >
           <Upload className="w-4 h-4 shrink-0 text-[#1d4ed8] dark:text-[#3b82f6]" />
           <span>Import Backup</span>
@@ -242,7 +243,7 @@ export function HistoryView({
           type="button"
           onClick={handleExportJson}
           disabled={currentItems.length === 0}
-          className="min-h-[40px] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] disabled:opacity-50 text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          className="min-h-[2.5rem] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] hover:bg-[#f2f2ef] dark:hover:bg-[#1f1f1c] disabled:opacity-50 text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
         >
           <FileJson className="w-4 h-4 shrink-0 text-[#1d4ed8] dark:text-[#3b82f6]" />
           <span>Export Backup</span>
@@ -252,7 +253,7 @@ export function HistoryView({
           <button
             type="button"
             onClick={() => setConfirmClear(true)}
-            className="min-h-[40px] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] text-xs font-medium text-[#b91c1c] dark:text-[#f87171] hover:bg-[#fef2f2] dark:hover:bg-[#2a1212] whitespace-nowrap cursor-pointer"
+            className="min-h-[2.5rem] px-3.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] text-xs font-medium text-[#b91c1c] dark:text-[#f87171] hover:bg-[#fef2f2] dark:hover:bg-[#2a1212] whitespace-nowrap cursor-pointer"
           >
             {activeTab === 'history' ? 'Clear History' : 'Clear Gallery'}
           </button>
@@ -263,14 +264,14 @@ export function HistoryView({
             <button
               type="button"
               onClick={handleClear}
-              className="min-h-[40px] px-3 rounded-xl bg-[#b91c1c] text-white text-xs font-medium whitespace-nowrap cursor-pointer"
+              className="min-h-[2.5rem] px-3 rounded-xl bg-[#b91c1c] text-white text-xs font-medium whitespace-nowrap cursor-pointer"
             >
               Confirm Clear
             </button>
             <button
               type="button"
               onClick={() => setConfirmClear(false)}
-              className="min-h-[40px] px-2.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] text-xs font-medium cursor-pointer"
+              className="min-h-[2.5rem] px-2.5 rounded-xl border border-[#e4e4df] dark:border-[#2c2c27] text-xs font-medium cursor-pointer"
             >
               Cancel
             </button>
@@ -301,7 +302,7 @@ export function HistoryView({
               className="border border-[#e4e4df] dark:border-[#2c2c27] bg-white dark:bg-[#161614] rounded-2xl p-4 flex flex-col justify-between gap-3"
             >
               <div className="space-y-2.5 min-w-0">
-                <div className="font-glyph-preview rounded-xl bg-[#fafafa] dark:bg-[#0e0e0d] border border-[#e4e4df] dark:border-[#2c2c27] px-3.5 py-2.5 text-base md:text-lg break-words flex items-center gap-2.5">
+                <div className="rounded-xl bg-[#fafafa] dark:bg-[#0e0e0d] border border-[#e4e4df] dark:border-[#2c2c27] px-3.5 py-2.5 text-base md:text-lg break-words flex items-center gap-2.5">
                   {record.preset.svgAsset && (
                     <GlyphSvgPreview
                       svgAsset={record.preset.svgAsset}
@@ -309,7 +310,7 @@ export function HistoryView({
                       className="w-8 h-8 shrink-0 text-[#111110] dark:text-[#f4f4f0]"
                     />
                   )}
-                  <span className="min-w-0 break-words">{record.text}</span>
+                  <GlyphTextPreview text={record.text} className="min-w-0 break-words" />
                 </div>
 
                 <div className="space-y-1 min-w-0">
@@ -325,7 +326,7 @@ export function HistoryView({
                     </span>
                   </div>
 
-                  <div className="text-[11px] text-[#5a5a54] dark:text-[#a1a19a] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <div className="text-[0.6875rem] text-[#5a5a54] dark:text-[#a1a19a] flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span>Font: {record.font}</span>
                     {record.symbols.length > 0 && (
                       <span>Symbols: {record.symbols.slice(0, 4).join(' ')}</span>
@@ -333,7 +334,7 @@ export function HistoryView({
                   </div>
 
                   {record.canvas_keywords.length > 0 && (
-                    <div className="font-mono text-[11px] text-[#5a5a54] dark:text-[#a1a19a] truncate">
+                    <div className="font-mono text-[0.6875rem] text-[#5a5a54] dark:text-[#a1a19a] truncate">
                       {record.canvas_keywords.join(' · ')}
                     </div>
                   )}
@@ -344,7 +345,7 @@ export function HistoryView({
                 <button
                   type="button"
                   onClick={() => onReapply(record)}
-                  className="min-h-[36px] px-3 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[2.25rem] px-3 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Re-apply</span>
@@ -352,7 +353,7 @@ export function HistoryView({
                 <button
                   type="button"
                   onClick={() => void handleCopy(record.text || record.symbols.join(' '))}
-                  className="min-h-[36px] px-3 rounded-lg bg-[#f2f2ef] dark:bg-[#1f1f1c] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[2.25rem] px-3 rounded-lg bg-[#f2f2ef] dark:bg-[#1f1f1c] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>Copy</span>
@@ -361,7 +362,7 @@ export function HistoryView({
                   type="button"
                   onClick={() => handleDelete(record.id)}
                   aria-label={`Delete ${record.preset.title || record.text}`}
-                  className="min-w-[36px] min-h-[36px] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] text-[#b91c1c] dark:text-[#f87171] inline-flex items-center justify-center cursor-pointer"
+                  className="min-w-[2.25rem] min-h-[2.25rem] rounded-lg border border-[#e4e4df] dark:border-[#2c2c27] text-[#b91c1c] dark:text-[#f87171] inline-flex items-center justify-center cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

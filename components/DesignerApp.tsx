@@ -12,10 +12,14 @@ import {
 } from './AppShell';
 import { FontView, type FontSubTab } from './FontView';
 import { StudioView } from './StudioView';
+import { EditorView } from './EditorView';
 import { HistoryView } from './HistoryView';
 import { KitsView } from './KitsView';
+import { FeedbackView } from './FeedbackView';
+import { LegalDocumentView } from './LegalDocumentView';
 import type { FontCategory, FontStyleDefinition } from '@/lib/font-transforms';
 import type { EmojiCategory, SymbolItem } from '@/lib/symbols-data';
+import type { LegalSectionId } from '@/lib/site-policies';
 import { getCachedFonts } from '@/lib/offline-db';
 import { ensureStarterKits } from '@/lib/kits-store';
 import { getGallery, type TextForgeRecord } from '@/lib/local-store';
@@ -27,6 +31,7 @@ export function DesignerApp() {
   const [fontCategory, setFontCategory] = useState<FontCategory>('All');
   const [symbolCategory, setSymbolCategory] = useState<CombinedSymbolCategory>('All');
   const [emojiCategory, setEmojiCategory] = useState<EmojiCategory>('All');
+  const [legalSection, setLegalSection] = useState<LegalSectionId>('privacy');
   const [createKitOpen, setCreateKitOpen] = useState(false);
 
   const [sharedText, setSharedText] = useState<string>('');
@@ -106,13 +111,6 @@ export function DesignerApp() {
     });
   }, []);
 
-  const handleCommunitySymbolAdded = useCallback((sym: SymbolItem) => {
-    setCommunitySymbols((prev) => {
-      const id = sym.contentHash || sym.id;
-      return [sym, ...prev.filter((item) => (item.contentHash || item.id) !== id)];
-    });
-  }, []);
-
   const handleReapplyRecord = useCallback(
     (record: TextForgeRecord) => {
       const preset = record.preset;
@@ -183,6 +181,11 @@ export function DesignerApp() {
     setCreateKitOpen(true);
   }, []);
 
+  const handleOpenLegal = useCallback((section: LegalSectionId) => {
+    setLegalSection(section);
+    setActiveNav('legal');
+  }, []);
+
   return (
     <>
       <AppShell
@@ -191,16 +194,24 @@ export function DesignerApp() {
         activeFontCategory={fontCategory}
         activeSymbolCategory={symbolCategory}
         activeEmojiCategory={emojiCategory}
+        activeLegalSection={legalSection}
         onNavigate={handleNavigate}
         onSelectStyleSubTab={handleSelectStyleSubTab}
         onSelectFontCategory={handleSelectFontCategory}
         onSelectSymbolCategory={handleSelectSymbolCategory}
         onSelectEmojiCategory={handleSelectEmojiCategory}
         onCreateKit={handleCreateKitFromSidebar}
+        onOpenLegal={handleOpenLegal}
       >
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${activeNav}-${activeNav === 'style' ? fontSubTab : 'view'}`}
+            key={`${activeNav}-${
+              activeNav === 'style'
+                ? fontSubTab
+                : activeNav === 'legal'
+                  ? legalSection
+                  : 'view'
+            }`}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
@@ -222,10 +233,16 @@ export function DesignerApp() {
             {activeNav === 'studio' && (
               <StudioView
                 text={sharedText}
+                onCustomFontCreated={handleCommunityFontAdded}
+              />
+            )}
+
+            {activeNav === 'edit' && (
+              <EditorView
+                text={sharedText}
                 onTextChange={setSharedText}
                 communityFonts={communityFonts}
-                onCustomFontCreated={handleCommunityFontAdded}
-                onCustomSymbolCreated={handleCommunitySymbolAdded}
+                communitySymbols={communitySymbols}
               />
             )}
 
@@ -242,6 +259,24 @@ export function DesignerApp() {
 
             {activeNav === 'library' && (
               <HistoryView onReapply={handleReapplyRecord} />
+            )}
+
+            {activeNav === 'feedback' && (
+              <FeedbackView
+                mode="app"
+                onBackToApp={() => setActiveNav('style')}
+                onOpenLegal={handleOpenLegal}
+              />
+            )}
+
+            {activeNav === 'legal' && (
+              <LegalDocumentView
+                section={legalSection}
+                mode="app"
+                onSelectSection={setLegalSection}
+                onOpenFeedback={() => setActiveNav('feedback')}
+                onBackToApp={() => setActiveNav('style')}
+              />
             )}
           </motion.div>
         </AnimatePresence>

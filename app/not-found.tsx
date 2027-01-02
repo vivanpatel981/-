@@ -12,7 +12,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-sm font-medium transition-colors"
+          className="inline-flex items-center justify-center gap-2 min-h-[2.625rem] px-4 rounded-xl bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-sm font-medium transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Glyphink</span>
